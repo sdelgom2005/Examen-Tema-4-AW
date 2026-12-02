@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Codificación de caracteres para tildes y ñ -->
+    <meta charset="UTF-8">
+    <!-- Necesario para el diseño responsive en móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carnaval de Cádiz - Saúl Delgado Gómez</title>
+    <!-- Hoja de estilos externa, en la carpeta css/ (ruta relativa) -->
+    <link rel="stylesheet" href="estilo examen/estilos.css">
+</head>
+<body>
+<!-- CABECERA FIJA: position: fixed en el CSS. Incluye mi nombre -->
+    <header>
+        <h1>Examen AW — Saúl Delgado Gómez</h1>
+    </header>
+
+<!-- CONTENEDOR GENERAL: menú a la izquierda + 3 cajas a la derecha -->
+    <div class="contenedor">
+
+<!-- MENÚ DE NAVEGACIÓN LATERAL IZQUIERDO -->
+        <nav>
+            <h2>Menú</h2>
+            <ul>
+                <li><a href="index.html">Carnaval de Cádiz</a></li>
+                <li><a href="agrupaciones.html">Agrupaciones (2ª web)</a></li>
+                <!-- Enlace a la carpeta compartida de Google Drive: sustituir por la URL real -->
+                <li><a href="https://drive.google.com/drive/folders/13Q2UJLsvlbWWxFVzvXCGxbRp3yadEEv5?usp=sharing" target="_blank" rel="noopener">Google Drive</a></li>
+            </ul>
+        </nav>
+
+<!-- ZONA PRINCIPAL: tres cajas alineadas horizontalmente (CSS Grid) -->
+        <main>
+
+<!-- CAJA 1 (izquierda): texto informativo -->
+            <section class="caja">
+                <div class="contenido">
+                    <h2>Historia del Carnaval</h2>
+                    <p>El Carnaval de Cádiz es una de las fiestas más populares de España. Sus orígenes se remontan al siglo XVI, cuando los comerciantes genoveses y la actividad del puerto trajeron las celebraciones de la Europa mediterránea.</p>
+                    <p>Se distingue por la sátira y el humor. Las agrupaciones (coros, comparsas, chirigotas y cuartetos) cantan coplas que critican con ingenio la actualidad. Los disfraces y las calles llenas de gente completan la fiesta.</p>
+                </div>
+                <footer class="pie-caja">Pie de caja 1</footer>
+            </section>
+
+<!-- CAJA 2 (centro): imagen centrada y ajustada sin deformarse -->
+            <section class="caja">
+                <div class="contenido imagen">
+                    <!-- Ruta relativa a la carpeta img/ -->
+                    <img src="imagenes/Gran teatro falla.jpg" alt="Gran Teatro Falla de Cádiz">
+                </div>
+                <footer class="pie-caja">Gran Teatro Falla</footer>
+            </section>
+
+<!-- CAJA 3 (derecha): tabla de 5 columnas con la 4ª fila combinada -->
+            <section class="caja">
+                <div class="contenido">
+                    <h2>Horario de actuaciones</h2>
+                    <table>
+                        <!-- Fila 1: días de la semana -->
+                        <tr>
+                            <th>Lun</th><th>Mar</th><th>Mié</th><th>Jue</th><th>Vie</th>
+                        </tr>
+                        <!-- Fila 2 -->
+                        <tr>
+                            <td>Coros</td><td>Comparsas</td><td>Chirigotas</td><td>Cuartetos</td><td>Final</td>
+                        </tr>
+                        <!-- Fila 3 -->
+                        <tr>
+                            <td>20:30</td><td>20:30</td><td>21:00</td><td>21:00</td><td>21:30</td>
+                        </tr>
+                        <!-- Fila 4: combinada con colspan="5" y centrada -->
+                        <tr>
+                            <td colspan="5" class="combinada">Concurso en el Gran Teatro Falla</td>
+                        </tr>
+                    </table>
+                </div>
+                <footer class="pie-caja">Pie de caja 3</footer>
+            </section>
+
+        </main>
+    </div>
+
+<!-- PIE DE PÁGINA FIJO con degradado lineal (linear-gradient en el CSS) -->
+    <footer class="pie-fijo">
+        <p>Carnaval de Cádiz · IES Rafael Alberti · Examen HTML y CSS</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+1-Explícame cómo está estructurado mi index.html. Quiero entender la función de las etiquetas semánticas header, nav, main, section y footer, y por qué es mejor utilizarlas en lugar de div para todo.
+
+2-Explícame la diferencia entre los atributos id y class en HTML. En mi proyecto utilizo varias clases CSS, explícame cómo se relacionan con las etiquetas HTML y cómo puedo reutilizarlas.
+
+3-Analiza los enlaces de mi menú de navegación. Explícame cómo funciona el atributo href, cómo se enlazan páginas HTML entre sí y cómo se utilizan rutas relativas para acceder a archivos de otras carpetas.
+
+4-Explícame cómo funciona el modelo de cajas de CSS (Box Model). Analiza dónde estoy utilizando margin, padding, border y box-sizing en mi proyecto y qué efecto tiene cada propiedad sobre el tamaño de los elementos.
+
+5-Analiza el uso de Flexbox en mi hoja de estilos. Explícame las propiedades display:flex, flex-direction, justify-content, align-items y flex, indicando qué elementos de mi página utilizan este sistema.
+
+6-Explícame cómo estoy utilizando CSS Grid para organizar las tres cajas principales. Quiero entender grid-template-columns, repeat(), 1fr y gap, y saber cómo modificar la distribución de las columnas.
+
+7-Explícame cómo funciona position:fixed en mi cabecera y en mi pie de página. ¿Qué diferencias existen entre fixed, relative y absolute? ¿Para qué sirve z-index y por qué lo estoy utilizando?
+
+8-Analiza los selectores CSS que utilizo en mi proyecto. Explícame cómo funcionan :hover, :first-child, :nth-child(3) y los selectores de clase. Pon ejemplos utilizando mis propias cajas y mi tabla.
+
+9-Explícame cómo funciona la cascada y la especificidad en CSS. Si dos reglas afectan al mismo elemento, ¿cuál tiene prioridad? Pon ejemplos con las reglas que tengo en estilos.css.
+
+10-Explícame cómo funcionan background-color, color, border, linear-gradient y object-fit. Indica dónde aparecen en mi proyecto y qué cambios visuales produciría modificar sus valores.
+
+11-Analiza mi media query @media (max-width: 768px). Explícame qué es el diseño responsive, cuándo se activa esta condición y cómo cambia la distribución de las cajas y el menú cuando la pantalla es más pequeña.
+
+12-Analiza la tabla de mi tercera caja. Explícame la estructura de table, tr, th y td, la diferencia entre encabezados y celdas normales y cómo funciona colspan="5" para combinar cinco columnas.

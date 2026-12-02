@@ -1,0 +1,237 @@
+
+/* ---------- VARIABLES DE COLOR ---------- */
+:root {
+    --fondo: #000000;        /* fondo general de la página: negro */
+    --panel: #111111;        /* fondo de cajas, cabecera y menú */
+    --texto: #ffffff;        /* letras en blanco */
+    --rojo: #ff2d2d;         /* rojo para las letras de la caja derecha */
+    --acento: #ff8c1a;       /* naranja: :hover y columna destacada */
+    --borde: #ffffff;        /* bordes blancos para verse sobre negro */
+    --altura-cabecera: 70px; /* altura de la cabecera fija */
+    --altura-pie: 56px;      /* altura del pie fijo */
+}
+
+/* ---------- RESET BÁSICO ---------- */
+/* box-sizing evita que el padding y el borde agranden las cajas */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------- CUERPO ---------- */
+/* El padding superior e inferior deja espacio para la cabecera y el pie fijos */
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+    padding-top: var(--altura-cabecera);
+    padding-bottom: var(--altura-pie);
+}
+
+/* ---------- CABECERA FIJA (position: fixed) ---------- */
+header {
+    position: fixed;          /* se queda fija al hacer scroll */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--altura-cabecera);
+    background-color: var(--panel);
+    color: var(--texto);
+    border-bottom: 3px solid var(--rojo);  /* línea roja bajo la cabecera */
+    display: flex;
+    align-items: center;      /* centra el título en vertical */
+    justify-content: center;  /* y en horizontal */
+    z-index: 10;              /* por encima del contenido */
+}
+
+header h1 {
+    font-size: 1.5rem;
+}
+
+/* ---------- CONTENEDOR GENERAL: menú + cajas ---------- */
+.contenedor {
+    display: flex;            /* Flexbox: menú a la izquierda, cajas a la derecha */
+    gap: 20px;
+    padding: 20px;
+    align-items: stretch;
+}
+
+/* ---------- MENÚ LATERAL IZQUIERDO ---------- */
+nav {
+    flex: 0 0 200px;          /* ancho fijo de 200px, no se encoge */
+    background-color: var(--panel);
+    border: 2px solid var(--borde);
+    border-radius: 6px;
+    padding: 16px;
+}
+
+nav h2 {
+    color: var(--texto);
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+nav ul {
+    list-style: none;         /* quita los puntos de la lista */
+}
+
+nav li {
+    margin-bottom: 8px;
+}
+
+nav a {
+    display: block;
+    color: var(--texto);
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 4px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* EFECTO :hover del menú (obligatorio en el examen) */
+nav a:hover {
+    background-color: var(--acento);
+    color: #000000;
+}
+
+/* ---------- ZONA PRINCIPAL: 3 CAJAS CON CSS GRID ---------- */
+main {
+    flex: 1;                  /* ocupa el espacio restante */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas iguales */
+    gap: 16px;
+}
+
+/* ---------- CAJAS ---------- */
+.caja {
+    display: flex;
+    flex-direction: column;   /* contenido arriba, pie abajo */
+    border: 2px solid var(--borde);  /* bordes definidos */
+    border-radius: 6px;
+    background-color: var(--panel);
+    color: var(--texto);
+    overflow: hidden;
+}
+
+.contenido {
+    flex: 1;                  /* empuja el pie hacia abajo */
+    padding: 16px;
+}
+
+.contenido h2 {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.contenido p {
+    line-height: 1.6;
+    margin-bottom: 10px;
+    text-align: justify;
+}
+
+/* Pie propio de cada caja */
+.pie-caja {
+    background-color: #000000;
+    color: var(--texto);
+    border-top: 2px solid var(--borde);
+    text-align: center;
+    padding: 8px;
+    font-size: 0.9rem;
+}
+
+/* ---------- CAJA 3 (DERECHA): LETRAS EN ROJO ---------- */
+.caja:nth-child(3) .contenido,
+.caja:nth-child(3) .contenido h2,
+.caja:nth-child(3) .contenido p,
+.caja:nth-child(3) .pie-caja {
+    color: var(--rojo);
+}
+
+/* ---------- CAJA 2: IMAGEN CENTRADA SIN DEFORMARSE ---------- */
+.contenido.imagen {
+    display: flex;
+    align-items: center;
+    justify-content: center;  /* centra la imagen */
+    padding: 0;
+    min-height: 220px;
+}
+
+.contenido.imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;        /* ajusta la imagen al contenedor sin deformarla */
+    display: block;
+}
+
+/* ---------- CAJA 3: TABLA ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--rojo);       /* letras rojas en la tabla */
+}
+
+th, td {
+    border: 1px solid var(--borde);
+    padding: 6px 4px;
+}
+
+th {
+    background-color: #000000;
+    color: var(--rojo);
+}
+
+/* Primera columna destacada (obligatorio en el examen) */
+td:first-child {
+    background-color: var(--acento);
+    color: #000000;           /* negro para que se lea sobre el naranja */
+    font-weight: bold;
+}
+
+/* 4ª fila combinada (colspan="5") y centrada */
+td.combinada {
+    text-align: center;
+    background-color: #000000;
+    color: var(--rojo);
+    font-style: italic;
+}
+
+/* ---------- PIE FIJO CON DEGRADADO LINEAL ---------- */
+.pie-fijo {
+    position: fixed;          /* siempre visible abajo */
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: var(--altura-pie);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-weight: bold;
+    /* DEGRADADO LINEAL (linear-gradient) de rojo a naranja */
+    background: linear-gradient(90deg, #c1121f, #e63900, #ff8c1a);
+    z-index: 10;
+}
+
+/* ---------- DISEÑO RESPONSIVE (@media) ---------- */
+/* En pantallas de 768px o menos: las 3 cajas pasan a una sola columna */
+@media (max-width: 768px) {
+    .contenedor {
+        flex-direction: column;   /* el menú queda encima del contenido */
+    }
+
+    nav {
+        flex: none;
+        width: 100%;
+    }
+
+    main {
+        grid-template-columns: 1fr;  /* una sola columna */
+    }
+
+    header h1 {
+        font-size: 1.1rem;
+    }
+}
